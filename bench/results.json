@@ -1,0 +1,487 @@
+{
+  "benchmark": "scent-routing simulation (not production)",
+  "params": {
+    "ticks": 3000,
+    "backends": 6,
+    "hotspot_shift_tick": 1500,
+    "seeds": [
+      42,
+      7,
+      123,
+      2024,
+      99
+    ],
+    "arrival_rate_per_tick": 2.2,
+    "sensitivity_seed": 42,
+    "router_defaults": {
+      "evaporation": 0.02,
+      "deposit": 1.0,
+      "exploration": 0.05,
+      "alpha": 1.0,
+      "beta": 1.0,
+      "congestion_penalty": 1.0
+    }
+  },
+  "strategies": {
+    "scent": {
+      "per_seed": [
+        {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 46.15011357150361,
+          "p95_latency_ms": 91.96550876169204,
+          "load_shares": [
+            0.25902335456475584,
+            0.19017288444040037,
+            0.11935092508340917,
+            0.121625720351835,
+            0.14801334546557476,
+            0.16181377009402487
+          ],
+          "jain_fairness": 0.9478945264943291,
+          "adaptation_ticks": 203
+        },
+        {
+          "strategy": "scent",
+          "requests": 6502,
+          "mean_latency_ms": 47.94954967043667,
+          "p95_latency_ms": 96.95917913327139,
+          "load_shares": [
+            0.27037834512457704,
+            0.17979083358966472,
+            0.12365426022762227,
+            0.12488465087665333,
+            0.127960627499231,
+            0.17333128268225162
+          ],
+          "jain_fairness": 0.9404712447890563,
+          "adaptation_ticks": 260
+        },
+        {
+          "strategy": "scent",
+          "requests": 6580,
+          "mean_latency_ms": 47.34984704511067,
+          "p95_latency_ms": 94.95247037371519,
+          "load_shares": [
+            0.27203647416413373,
+            0.18069908814589666,
+            0.1370820668693009,
+            0.11641337386018237,
+            0.12066869300911855,
+            0.17310030395136777
+          ],
+          "jain_fairness": 0.9362110054526865,
+          "adaptation_ticks": 117
+        },
+        {
+          "strategy": "scent",
+          "requests": 6544,
+          "mean_latency_ms": 47.8352046966952,
+          "p95_latency_ms": 93.66030647553998,
+          "load_shares": [
+            0.2603911980440098,
+            0.1823044009779951,
+            0.1332518337408313,
+            0.1301955990220049,
+            0.1303484107579462,
+            0.1635085574572127
+          ],
+          "jain_fairness": 0.9526034826074504,
+          "adaptation_ticks": 196
+        },
+        {
+          "strategy": "scent",
+          "requests": 6554,
+          "mean_latency_ms": 46.747035393976695,
+          "p95_latency_ms": 92.92236794963173,
+          "load_shares": [
+            0.26441867561794324,
+            0.17851693622215442,
+            0.1396093988404028,
+            0.1072627403112603,
+            0.14037229173024107,
+            0.16981995727799817
+          ],
+          "jain_fairness": 0.9452586784692216,
+          "adaptation_ticks": 153
+        }
+      ],
+      "aggregate": {
+        "mean_latency_ms": 47.20635007554457,
+        "p95_latency_ms": 94.09196653877007,
+        "jain_fairness": 0.9444877875625488,
+        "adaptation_ticks": 185.8,
+        "adaptation_observed_in_seeds": 5,
+        "seeds": 5
+      }
+    },
+    "round_robin": {
+      "per_seed": [
+        {
+          "strategy": "round_robin",
+          "requests": 6594,
+          "mean_latency_ms": 62.810349907339585,
+          "p95_latency_ms": 135.8370720268431,
+          "load_shares": [
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "jain_fairness": 0.9955160823601108,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "round_robin",
+          "requests": 6502,
+          "mean_latency_ms": 64.3163635788525,
+          "p95_latency_ms": 145.68542650485324,
+          "load_shares": [
+            0.16671793294370962,
+            0.16671793294370962,
+            0.16671793294370962,
+            0.16671793294370962,
+            0.16656413411258075,
+            0.16656413411258075
+          ],
+          "jain_fairness": 0.9954932043163701,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "round_robin",
+          "requests": 6580,
+          "mean_latency_ms": 65.64264270847734,
+          "p95_latency_ms": 148.022386486517,
+          "load_shares": [
+            0.16671732522796354,
+            0.16671732522796354,
+            0.16671732522796354,
+            0.16671732522796354,
+            0.16656534954407295,
+            0.16656534954407295
+          ],
+          "jain_fairness": 0.9954934776261988,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "round_robin",
+          "requests": 6544,
+          "mean_latency_ms": 62.75229245764175,
+          "p95_latency_ms": 131.6088810532865,
+          "load_shares": [
+            0.16671760391198043,
+            0.16671760391198043,
+            0.16671760391198043,
+            0.16671760391198043,
+            0.16656479217603912,
+            0.16656479217603912
+          ],
+          "jain_fairness": 0.9954933522990863,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "round_robin",
+          "requests": 6554,
+          "mean_latency_ms": 64.90265698657508,
+          "p95_latency_ms": 142.97080100150924,
+          "load_shares": [
+            0.1667683857186451,
+            0.1667683857186451,
+            0.16661580714067745,
+            0.16661580714067745,
+            0.16661580714067745,
+            0.16661580714067745
+          ],
+          "jain_fairness": 0.9955384226584924,
+          "adaptation_ticks": 81
+        }
+      ],
+      "aggregate": {
+        "mean_latency_ms": 64.08486112777726,
+        "p95_latency_ms": 140.8249134146018,
+        "jain_fairness": 0.9955069078520516,
+        "adaptation_ticks": 16.2,
+        "adaptation_observed_in_seeds": 5,
+        "seeds": 5
+      }
+    },
+    "least_connections": {
+      "per_seed": [
+        {
+          "strategy": "least_connections",
+          "requests": 6594,
+          "mean_latency_ms": 51.74124123058204,
+          "p95_latency_ms": 105.04269026777024,
+          "load_shares": [
+            0.20503488019411586,
+            0.18001213224143162,
+            0.1640885653624507,
+            0.15529269032453746,
+            0.14952987564452533,
+            0.14604185623293903
+          ],
+          "jain_fairness": 0.9874714907175418,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "least_connections",
+          "requests": 6502,
+          "mean_latency_ms": 52.054804131774254,
+          "p95_latency_ms": 105.47292382454543,
+          "load_shares": [
+            0.20639803137496154,
+            0.1788680406028914,
+            0.1634881574900031,
+            0.15456782528452784,
+            0.1493386650261458,
+            0.1473392802214703
+          ],
+          "jain_fairness": 0.9878626599317051,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "least_connections",
+          "requests": 6580,
+          "mean_latency_ms": 52.02699531265589,
+          "p95_latency_ms": 105.79273246250068,
+          "load_shares": [
+            0.20927051671732522,
+            0.18221884498480242,
+            0.16185410334346503,
+            0.15319148936170213,
+            0.1480243161094225,
+            0.14544072948328268
+          ],
+          "jain_fairness": 0.9857118069318361,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "least_connections",
+          "requests": 6544,
+          "mean_latency_ms": 52.05646373052254,
+          "p95_latency_ms": 105.51841791257539,
+          "load_shares": [
+            0.20904645476772615,
+            0.1800122249388753,
+            0.16243887530562348,
+            0.15372860635696822,
+            0.1466992665036675,
+            0.14807457212713937
+          ],
+          "jain_fairness": 0.9868312327687413,
+          "adaptation_ticks": 0
+        },
+        {
+          "strategy": "least_connections",
+          "requests": 6554,
+          "mean_latency_ms": 52.044652652993385,
+          "p95_latency_ms": 105.08123663764127,
+          "load_shares": [
+            0.20521818736649375,
+            0.1805004577357339,
+            0.16203844980164786,
+            0.15425694232529752,
+            0.14922184925236498,
+            0.148764113518462
+          ],
+          "jain_fairness": 0.9884297996632588,
+          "adaptation_ticks": 0
+        }
+      ],
+      "aggregate": {
+        "mean_latency_ms": 51.98483141170563,
+        "p95_latency_ms": 105.38160022100661,
+        "jain_fairness": 0.9872613980026166,
+        "adaptation_ticks": 0.0,
+        "adaptation_observed_in_seeds": 5,
+        "seeds": 5
+      }
+    }
+  },
+  "sensitivity": {
+    "evaporation": [
+      {
+        "value": 0.0,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 97.51706944183705,
+          "p95_latency_ms": 470.83046562045274,
+          "load_shares": [
+            0.32423415225963,
+            0.2394601152562936,
+            0.1575674855929633,
+            0.10221413406126782,
+            0.10373066424021839,
+            0.07279344858962693
+          ],
+          "jain_fairness": 0.8050309632685095,
+          "adaptation_ticks": 1259
+        }
+      },
+      {
+        "value": 0.005,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 50.85761231611368,
+          "p95_latency_ms": 107.16679729364478,
+          "load_shares": [
+            0.28601759175007585,
+            0.19441916894146194,
+            0.13284804367606914,
+            0.11237488626023658,
+            0.13481953290870488,
+            0.13952077646345162
+          ],
+          "jain_fairness": 0.9157501015747663,
+          "adaptation_ticks": 659
+        }
+      },
+      {
+        "value": 0.02,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 46.15011357150361,
+          "p95_latency_ms": 91.96550876169204,
+          "load_shares": [
+            0.25902335456475584,
+            0.19017288444040037,
+            0.11935092508340917,
+            0.121625720351835,
+            0.14801334546557476,
+            0.16181377009402487
+          ],
+          "jain_fairness": 0.9478945264943291,
+          "adaptation_ticks": 203
+        }
+      },
+      {
+        "value": 0.05,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 45.127996694110685,
+          "p95_latency_ms": 88.81396943892469,
+          "load_shares": [
+            0.259478313618441,
+            0.1797088262056415,
+            0.1191992720655141,
+            0.12359720958447074,
+            0.14255383682135275,
+            0.17546254170457992
+          ],
+          "jain_fairness": 0.9513332090202599,
+          "adaptation_ticks": 32
+        }
+      },
+      {
+        "value": 0.1,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 44.93942839760451,
+          "p95_latency_ms": 86.65220261240756,
+          "load_shares": [
+            0.2556869881710646,
+            0.1841067637245981,
+            0.11373976342129208,
+            0.1202608431907795,
+            0.14861995753715498,
+            0.1775856839551107
+          ],
+          "jain_fairness": 0.9503157557274132,
+          "adaptation_ticks": 12
+        }
+      }
+    ],
+    "exploration": [
+      {
+        "value": 0.0,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 51.17149248390371,
+          "p95_latency_ms": 99.09235174337937,
+          "load_shares": [
+            0.278434940855323,
+            0.22368820139520776,
+            0.15498938428874734,
+            0.14043069457082197,
+            0.16954807400667274,
+            0.032908704883227176
+          ],
+          "jain_fairness": 0.8466647291610898,
+          "adaptation_ticks": 982
+        }
+      },
+      {
+        "value": 0.02,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 46.27647317685312,
+          "p95_latency_ms": 89.22423298688591,
+          "load_shares": [
+            0.2691841067637246,
+            0.1740976645435244,
+            0.14467697907188354,
+            0.12390051562026085,
+            0.12253563845920534,
+            0.16560509554140126
+          ],
+          "jain_fairness": 0.9442929029149453,
+          "adaptation_ticks": 122
+        }
+      },
+      {
+        "value": 0.05,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 46.15011357150361,
+          "p95_latency_ms": 91.96550876169204,
+          "load_shares": [
+            0.25902335456475584,
+            0.19017288444040037,
+            0.11935092508340917,
+            0.121625720351835,
+            0.14801334546557476,
+            0.16181377009402487
+          ],
+          "jain_fairness": 0.9478945264943291,
+          "adaptation_ticks": 203
+        }
+      },
+      {
+        "value": 0.15,
+        "metrics": {
+          "strategy": "scent",
+          "requests": 6594,
+          "mean_latency_ms": 47.779680669616766,
+          "p95_latency_ms": 96.37622304454271,
+          "load_shares": [
+            0.2575068243858053,
+            0.17895056111616622,
+            0.12587200485289657,
+            0.12481043372763118,
+            0.1489232635729451,
+            0.16393691234455565
+          ],
+          "jain_fairness": 0.9562374863179725,
+          "adaptation_ticks": 91
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Workload model and metric definitions: scent_routing/sim.py module docstring.",
+    "Common random numbers: per seed, all strategies see identical arrivals and per-request noise.",
+    "jain_fairness is capacity-normalised (load proportional to capacity scores 1.0), not raw-share Jain.",
+    "adaptation_ticks measures convergence to each strategy's own post-shift steady state; read it next to mean latency.",
+    "Simulation only. Parameter sensitivity above is part of the result; defaults are not claimed optimal."
+  ]
+}
