@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scent Routing — ant-colony load balancing demo</title>
+<meta name="description" content="In-browser simulation of scent routing: requests leave pheromone trails on fast backends, trails evaporate, congestion repels.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGUlEQVR4nGPYEsz5nxLMMGrAqAGjBgwXAwBvQg8fV2QvswAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Scent Routing</h1>
+  <p class="lede">Ant-colony backend routing: requests (the travelling dots) leave
+  pheromone trails on fast paths, trails evaporate, congestion repels — load
+  balancing emerges without a controller.</p>
+  <p class="honest"><strong>Honest label:</strong> this is an in-browser
+  simulation mirroring the rules in <code>SPEC.md</code> / <code>CONTRACT.md</code>
+  (deposit = 50 / latency, evaporation 2% per tick, congestion desirability
+  1 / (1 + in-flight / capacity), 5% exploration, failure halves the trail).
+  It is not a production load balancer and proves nothing about real traffic.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Simulation controls">
+    <fieldset>
+      <legend>Strategy</legend>
+      <label><input type="radio" name="strategy" value="scent" checked> Scent routing</label>
+      <label><input type="radio" name="strategy" value="round_robin"> Round-robin</label>
+      <label><input type="radio" name="strategy" value="least_connections"> Least-connections</label>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" id="hotspot">Trigger hotspot shift (fast ⇄ slow)</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite">Loading simulation…</p>
+
+  <section class="stage-wrap" aria-label="Routing visualisation">
+    <svg id="stage" viewBox="0 0 760 420" role="img"
+         aria-label="Diagram: clients on the left send request dots along pheromone trails to six backends on the right. Thicker, darker trails carry more pheromone. Exact numbers are in the table below.">
+      <text x="70" y="28" class="svg-label" text-anchor="middle">Clients</text>
+      <text x="665" y="28" class="svg-label" text-anchor="middle">Backends</text>
+      <g id="trails"></g>
+      <g id="clients"></g>
+      <g id="backends"></g>
+      <g id="ants"></g>
+    </svg>
+    <p class="legend">Trail thickness and darkness = pheromone strength.
+    Each dot is one request travelling to its chosen backend.
+    Backend labels show base latency in words and numbers, not colour alone.</p>
+  </section>
+
+  <section class="metrics" aria-label="Live metrics">
+    <div class="metric">
+      <span class="metric-name">Mean latency (last 100 requests)</span>
+      <span class="metric-value" id="mean-latency">—</span>
+    </div>
+    <div class="metric">
+      <span class="metric-name">Requests completed</span>
+      <span class="metric-value" id="completed">0</span>
+    </div>
+    <div class="metric">
+      <span class="metric-name">Hotspot state</span>
+      <span class="metric-value" id="hotspot-state">Original speeds</span>
+    </div>
+  </section>
+
+  <section aria-label="Load share by backend">
+    <h2>Load share by backend</h2>
+    <table id="shares">
+      <thead>
+        <tr><th scope="col">Backend</th><th scope="col">Base latency</th>
+            <th scope="col">Trail (pheromone)</th><th scope="col">Share of requests</th>
+            <th scope="col">Share bar</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="notes">
+    <h2>What to try</h2>
+    <ul>
+      <li>Watch scent routing concentrate traffic on the fast backends, then
+      press <strong>Trigger hotspot shift</strong>: the fast backends become
+      slow and the trails must re-form. Mean latency spikes, then recovers
+      as deposits and evaporation rewrite the trails.</li>
+      <li>Switch to <strong>Round-robin</strong> and shift again: shares never
+      change, so slow backends keep receiving their full sixth of traffic.</li>
+      <li><strong>Least-connections</strong> reacts to queue length only; it
+      has no memory of which backend was fast.</li>
+    </ul>
+    <p>Keyboard: all controls are native buttons and radio inputs — Tab to
+    reach them, arrow keys to change strategy, Enter/Space to activate.
+    If your system prefers reduced motion, dots do not travel; requests are
+    counted instantly and the numbers still update.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Scent Routing — research example / simulation. See <code>SPEC.md</code>
+  for the model, its parameters, and its honest limits.</p>
+</footer>
+
+<script src="scent.js"></script>
+</body>
+</html>

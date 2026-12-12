@@ -1,0 +1,104 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #d6d3d1;
+  --accent: #b45309;
+  --accent-dark: #92400e;
+  --trail: #b45309;
+  --focus: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1917;
+    --surface: #292524;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --border: #44403c;
+    --accent: #f59e0b;
+    --accent-dark: #fbbf24;
+    --trail: #f59e0b;
+    --focus: #93c5fd;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 880px; padding: 24px 16px 48px;
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+h1 { margin: 0 0 8px; font-size: 2rem; }
+h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+.lede { font-size: 1.05rem; margin: 0 0 12px; }
+.honest {
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  background: var(--surface); padding: 10px 14px; border-radius: 6px;
+  color: var(--muted); font-size: 0.92rem;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: end;
+  margin: 20px 0 12px;
+}
+fieldset {
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  padding: 10px 14px; margin: 0; display: flex; gap: 14px; flex-wrap: wrap;
+}
+legend { font-weight: 600; padding: 0 4px; }
+fieldset label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+button {
+  font: inherit; cursor: pointer; border-radius: 8px; padding: 9px 14px;
+  border: 1px solid var(--accent-dark); background: var(--accent); color: #fff;
+  font-weight: 600;
+}
+button#pause, button#reset { background: var(--surface); color: var(--text); border-color: var(--border); }
+button:hover { filter: brightness(1.07); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.status {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; min-height: 1.55em; font-weight: 550;
+}
+.stage-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px; margin-top: 16px;
+}
+#stage { width: 100%; height: auto; display: block; }
+.svg-label { fill: var(--muted); font-size: 14px; font-weight: 600; }
+.backend-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.backend-name { fill: var(--text); font-size: 14px; font-weight: 700; }
+.backend-sub { fill: var(--muted); font-size: 11.5px; }
+.client-dot { fill: var(--muted); }
+.trail-line { stroke: var(--trail); stroke-linecap: round; fill: none; }
+.ant { fill: var(--accent-dark); stroke: var(--surface); stroke-width: 1; }
+.legend { color: var(--muted); font-size: 0.9rem; margin: 8px 2px 0; }
+
+.metrics { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.metric {
+  flex: 1 1 200px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.metric-name { display: block; color: var(--muted); font-size: 0.85rem; }
+.metric-value { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums; }
+thead th { color: var(--muted); font-size: 0.85rem; }
+tbody tr:last-child td { border-bottom: none; }
+.bar-cell { min-width: 140px; }
+.bar-track { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; height: 14px; }
+.bar-fill { background: var(--accent); height: 100%; border-radius: 3px; width: 0%; transition: width 0.4s ease; }
+
+.notes li { margin-bottom: 6px; }
+footer { color: var(--muted); font-size: 0.9rem; margin-top: 36px;
+  border-top: 1px solid var(--border); padding-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill { transition: none; }
+}
